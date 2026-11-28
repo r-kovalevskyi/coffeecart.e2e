@@ -35,7 +35,7 @@ test("Add 2 drinks -> Enter Name, Email -> Submit the order", async ({ page }) =
   await page.getByRole("textbox", { name: "Email" }).fill("customer@email.com");
   await page.getByRole("checkbox", { name: "Promotion checkbox" }).check();
   await page.getByRole("button", { name: "Submit" }).click();
-  await expect(page.getByRole("button", { name: "Thanks for your purchase." }));
+  await expect(page.getByRole("button", { name: "Thanks for your purchase." })).toBeVisible
 });
 
 test("Add 2x drinks -> Verify the Counter in Cart", async ({ page }) => {
