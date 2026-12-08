@@ -8,12 +8,21 @@ test("check 4 tests and verify counter", async ({ page }) => {
   await page
     .locator('//input[@data-testid="interactions-row-select-1"]')
     .check();
+  await expect(
+    page.locator('//span[@data-testid="interactions-selected-count"]'),
+  ).toContainText("1");  
   await page
     .locator('//input[@data-testid="interactions-row-select-2"]')
     .check();
+  await expect(
+    page.locator('//span[@data-testid="interactions-selected-count"]'),
+  ).toContainText("2");  
   await page
     .locator('//input[@data-testid="interactions-row-select-3"]')
     .check();
+  await expect(
+    page.locator('//span[@data-testid="interactions-selected-count"]'),
+  ).toContainText("3");  
   await page
     .locator('//input[@data-testid="interactions-row-select-4"]')
     .check();
@@ -40,10 +49,16 @@ page.locator('//*[@data-testid="interactions-table"]/tbody/tr[1][@data-testid="i
   ).toBeVisible();
 });
 
-test("sort test duration by longest", async ({ page }) => {
+test("sort test duration by longest and shortest", async ({ page }) => {
   await page
     .locator('//button[@data-testid="interactions-sort-duration"]')
-    .click({clickCount:2});
+    .click();
+  await expect(
+page.locator('//*[@data-testid="interactions-table"]/tbody/tr[1][@data-testid="interactions-table-row-4"]//*[contains(text(), "0.0")]'),
+  ).toBeVisible();
+  await page
+    .locator('//button[@data-testid="interactions-sort-duration"]')
+    .click();
   await expect(
 page.locator('//*[@data-testid="interactions-table"]/tbody/tr[1][@data-testid="interactions-table-row-2"]//*[contains(text(), "12")]'),
   ).toBeVisible();
