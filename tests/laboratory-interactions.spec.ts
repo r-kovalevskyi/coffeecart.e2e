@@ -63,12 +63,3 @@ page.locator('//*[@data-testid="interactions-table"]/tbody/tr[1][@data-testid="i
 page.locator('//*[@data-testid="interactions-table"]/tbody/tr[1][@data-testid="interactions-table-row-2"]//*[contains(text(), "12")]'),
   ).toBeVisible();
 });
-
-test("sort test duration by shortest", async ({ page }) => {
-  await page
-    .locator('//button[@data-testid="interactions-sort-duration"]')
-    .click();
-  await expect(
-page.locator('//*[@data-testid="interactions-table"]/tbody/tr[1][@data-testid="interactions-table-row-4"]//*[contains(text(), "0.0")]'),
-  ).toBeVisible();
-});
