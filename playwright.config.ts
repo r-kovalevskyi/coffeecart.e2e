@@ -44,7 +44,7 @@ export default defineConfig({
   },
   {
     name: 'aria-practice',
-    testMatch: /aria.*\.spec\.ts/,
+    testMatch: /laboratory.*\.spec\.ts/,
     use: {
       ...devices['Desktop Chrome'],
       baseURL: 'http://104.168.59.50',
