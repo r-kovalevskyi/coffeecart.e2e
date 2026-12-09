@@ -8,12 +8,12 @@ test.beforeEach("Start test with base url", async ({ page }) => {
 
 test("Add 3x Americano -> Verify the Counter in Total", async ({ page }) => {
   const americanoDrinkLocator = page.locator('[data-test="Americano"]');
-  const orderLocator = page.locator('#app');
+  const orderMenuLocator = page.locator('#app');
 
   await americanoDrinkLocator.click({
     clickCount: 3,
   });
-  await expect(orderLocator).toContainText("Americano x 3");
+  await expect(orderMenuLocator).toContainText("Americano x 3");
 });
 
 test("Add 3 drinks -> Verify the Amount by Total", async ({ page }) => {
@@ -46,28 +46,28 @@ test("Add 2 drinks -> Enter Name, Email -> Submit the order", async ({
   const espressoMacchiatoDrinkLocator = page.locator('[data-test="Espresso_Macchiato"]');
   const espressoDrinkLocator = page.locator('[data-test="Espresso"]');
   const checkoutLocator = page.locator('[data-test="checkout"]');
-  const nameLocator =  page.locator('input#name');
-  const emailLocator =  page.locator('input#email');
-  const promotionLocator = page.locator('input#promotion')
-  const submitLocator = page.locator('button#submit-payment')
+  const nameInputLocator =  page.locator('input#name');
+  const emailInputLocator =  page.locator('input#email');
+  const promotionPopUpLocator = page.locator('input#promotion')
+  const submitBtnLocator = page.locator('button#submit-payment')
   const successMsgLocator = page.locator('div.snackbar.success')
 
   await espressoDrinkLocator.click();
   await espressoMacchiatoDrinkLocator.click();
   await checkoutLocator.click();
-  await nameLocator.fill("customer");
-  await emailLocator.fill("customer@email.com");
-  await promotionLocator.check();
-  await submitLocator.click();
+  await nameInputLocator.fill("customer");
+  await emailInputLocator.fill("customer@email.com");
+  await promotionPopUpLocator.check();
+  await submitBtnLocator.click();
   await expect(successMsgLocator).toBeVisible();
 });
 
 test("Add 2x drinks -> Verify the Counter in Cart", async ({ page }) => {
   const americanoDrinkLocator = page.locator('[data-test="Americano"]');
   const flatWhiteDrinkLocator = page.locator('[data-test="Flat_White"]');
-  const cartLocator = page.locator('a[href="/cart"]');
+  const cartCounterLocator = page.locator('a[href="/cart"]');
   
   await americanoDrinkLocator.click();
   await flatWhiteDrinkLocator.click();
-  await expect(cartLocator).toContainText("cart (2)");
+  await expect(cartCounterLocator).toContainText("cart (2)");
 });
